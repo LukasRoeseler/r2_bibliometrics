@@ -1,0 +1,50 @@
+name: Update Zenodo snapshot
+
+# Fetches the current R2 Zenodo community records (metadata + stats) and
+# refreshes the ZENODO_SEED snapshot embedded in index.html, so the dashboard
+# shows up-to-date Zenodo data. Runs weekly and on demand.
+# (Zenodo blocks browser API calls, so the snapshot is refreshed server-side.)
+on:
+  schedule:
+    # 05:08 UTC weekly (Monday) — off-the-hour to avoid GitHub's busy windows.
+    - cron: "8 5 * * 1"
+  workflow_dispatch: {}   # lets you trigger it manually from the Actions tab
+
+permissions:
+  contents: write          # required so the job can push the updated index.html
+
+concurrency:
+  group: zenodo-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update-zenodo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Refresh Zenodo snapshot
+        run: python scripts/update_zenodo_seed.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: refresh Zenodo snapshot ($(date -u +%Y-%m-%d))"
+            # Pull any manual edits made since checkout, then push.
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

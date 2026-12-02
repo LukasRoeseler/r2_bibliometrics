@@ -103,6 +103,7 @@ body {
 }
 .ojs-note a { color: var(--r2-blue); text-decoration: none; font-weight: 500; }
 .ojs-note a:hover { text-decoration: underline; }
+.ojs-note .ojs-stale { color: var(--r2-red, #b3261e); font-weight: 600; }
 
 /* ── REFRESH BUTTON ── */
 .refresh-btn {
@@ -2731,7 +2732,11 @@ async function loadAll(){
 
   var ojsEl = document.getElementById('ojs-note');
   if (OJS_FILE_DATE) {
-    ojsEl.innerHTML = 'OJS stats as of <strong>'+OJS_FILE_DATE+'</strong> · updated automatically';
+    var ojsAgeDays = Math.floor((Date.now() - new Date(OJS_FILE_DATE+'T00:00:00').getTime()) / 86400000);
+    var stale = ojsAgeDays > 3;
+    ojsEl.innerHTML = 'OJS stats as of <strong>'+OJS_FILE_DATE+'</strong>' + (stale
+      ? ' · <span class="ojs-stale">may be out of date — auto-update not running</span>'
+      : ' · updated automatically');
     var f = document.getElementById('footer-update-date');
     if (f) f.textContent = OJS_FILE_DATE;
   } else {

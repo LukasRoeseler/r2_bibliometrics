@@ -270,6 +270,43 @@ def first_locale_value(d):
     return str(d)
 
 
+# First-name gender inference (heuristic only). Names we cannot match are
+# left as "unknown". Covers the names seen in the data plus common names.
+_FEMALE_NAMES = set("""
+anna anne ann susanne miriam kira victoria claudia lydia christina
+matilda elen elena lena irene sophie emilia riva rossana brynja susanna
+susan caroline carolin ellen laura rebecca julia katharina maria marie
+sara sarah emma lea lisa hanna hannah katrin katja nina eva ingrid petra
+silvia elke barbara sabine andrea cornelia bettina doris gisela heike
+karin monika renate sigrid ulrike birgit daniela gabriele martina simone
+astrid brigitte christine dorothea waltraud hildegard isabel lorna heather
+""".split())
+
+_MALE_NAMES = set("""
+lukas lucas michael samuel robert robbie rob clark kay robin johannes
+patrick allen felix colin magnus james edward bartlett florian dhruv
+haining joao pedro rivers moritz jan thomas peter paul frank steffen
+daniel christoph andreas markus stefan matthias martin tim maximilian
+jacob heinrich christian wolfgang klaus reinhard dieter norbert uwe jens
+ralf volker brian david john william richard charles mark joseph anthony
+matthew kenneth ross
+""".split())
+
+
+def infer_gender(name):
+    """Return 'female' / 'male' / 'unknown' from a person's name."""
+    if not name:
+        return "unknown"
+    first = name.split(",", 1)[1].strip() if "," in name else name.split()[0].strip()
+    first = first.split()[0].strip().lower()
+    first = re.sub(r"[^a-z]", "", first)
+    if first in _FEMALE_NAMES:
+        return "female"
+    if first in _MALE_NAMES:
+        return "male"
+    return "unknown"
+
+
 # Cache of userId -> country code (alpha-2), to avoid refetching the same
 # user across multiple submissions.
 _USER_COUNTRY_CACHE = {}
@@ -474,6 +511,7 @@ def get_submission_detail(sub_id):
 
     # Collect ALL author countries from the publication's author records.
     all_countries = []
+    author_objs = []
     if pub:
         for author in (pub.get("authors") or []):
             ac = author.get("country")
@@ -482,6 +520,25 @@ def get_submission_detail(sub_id):
             ac = (ac or "").strip().upper()
             if len(ac) == 2 and ac.isalpha():
                 all_countries.append(ac)
+            # Full author record (name, country, ORCID) for the Authors tab.
+            given = first_locale_value(author.get("givenName") or "")
+            family = first_locale_value(author.get("familyName") or "")
+            full = (family + ", " + given).strip(", ") if family else given
+            orcid = (author.get("orcid") or "").strip()
+            if full:
+                author_objs.append({
+                    "name": full,
+                    "country": ac if (len(ac) == 2 and ac.isalpha()) else "",
+                    "orcid": orcid,
+                    "gender": infer_gender(full),
+                })
+    # Dedupe authors across a submission by ORCID then name.
+    _seen_auth = {}
+    for a in author_objs:
+        key = a["orcid"] or a["name"]
+        if key not in _seen_auth:
+            _seen_auth[key] = a
+    author_objs = list(_seen_auth.values())
 
     # Fallback for the primary country: first author with a country.
     if not country and all_countries:
@@ -578,6 +635,7 @@ def get_submission_detail(sub_id):
         "dateSubmitted": date_submitted,
         "country": country,
         "countries": all_countries,
+        "authors": author_objs,
         "status": status_label,
         "isPublished": is_published,
         "decision": decision_label,
@@ -822,6 +880,59 @@ def write_publications_json(ids, path="publications.json"):
     return True
 
 
+def write_authors_json(details, path="authors.json"):
+    """Write authors.json — the Authors-tab data. Collects every distinct
+    author across the PUBLISHED submissions, with best-effort country,
+    ORCID and a name-based gender. Only overwrites when changed.
+    """
+    import json
+    authors = {}
+    for d in details:
+        if not d.get("isPublished"):
+            continue
+        for a in (d.get("authors") or []):
+            key = a.get("orcid") or a.get("name")
+            if not key:
+                continue
+            if key in authors:
+                continue
+            authors[key] = a
+    author_list = sorted(authors.values(), key=lambda a: a["name"].lower())
+
+    by_country = {}
+    by_gender = {}
+    for a in author_list:
+        if a.get("country"):
+            by_country[a["country"]] = by_country.get(a["country"], 0) + 1
+        g = a.get("gender")
+        if g and g != "unknown":
+            by_gender[g] = by_gender.get(g, 0) + 1
+
+    payload = {
+        "generated": datetime.date.today().isoformat(),
+        "source": "OJS API",
+        "authors": author_list,
+        "totals": {
+            "count": len(author_list),
+            "byCountry": by_country,
+            "byGender": by_gender,
+        },
+    }
+    new_content = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    existing = ""
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            existing = fh.read()
+    if new_content == existing:
+        print("authors.json is already up to date (%d authors)."
+              % len(author_list))
+        return False
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(new_content)
+    print("Wrote authors.json with %d authors." % len(author_list))
+    return True
+
+
 def main():
     preflight_check()
 
@@ -888,6 +999,7 @@ def main():
         apply_status_overrides(submission_details)
 
         write_submissions_json(submission_details)
+        write_authors_json(submission_details)
 
     # ---- Per-article monthly usage CSV ---------------------------------
     rows = []

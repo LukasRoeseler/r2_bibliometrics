@@ -647,6 +647,30 @@ a.subs-tl-title:hover { color: var(--r2-blue); }
       </div>
     </div>
 
+    <div id="sidebar-authors-stats" style="display:none">
+      <div class="ssb-block">
+        <div class="ssb-total-row">
+          <span class="ssb-total-label">Authors</span>
+          <span class="ssb-total-value" id="a-sum-total">—</span>
+        </div>
+        <div class="ssb-stat-row"><span class="ssb-stat-label">Countries</span><span class="ssb-stat-value" id="a-sum-countries">—</span></div>
+        <div class="ssb-stat-row"><span class="ssb-stat-label">Female</span><span class="ssb-stat-value" id="a-sum-female">—</span></div>
+        <div class="ssb-stat-row"><span class="ssb-stat-label">Male</span><span class="ssb-stat-value" id="a-sum-male">—</span></div>
+      </div>
+    </div>
+
+    <div id="sidebar-reviewers-stats" style="display:none">
+      <div class="ssb-block">
+        <div class="ssb-total-row">
+          <span class="ssb-total-label">Reviewers</span>
+          <span class="ssb-total-value" id="r-sum-total">—</span>
+        </div>
+        <div class="ssb-stat-row"><span class="ssb-stat-label">Countries</span><span class="ssb-stat-value" id="r-sum-countries">—</span></div>
+        <div class="ssb-stat-row"><span class="ssb-stat-label">Female</span><span class="ssb-stat-value" id="r-sum-female">—</span></div>
+        <div class="ssb-stat-row"><span class="ssb-stat-label">Male</span><span class="ssb-stat-value" id="r-sum-male">—</span></div>
+      </div>
+    </div>
+
     <div class="ojs-note" id="ojs-note">OJS stats: loading…</div>
     <button class="refresh-btn" id="refresh-btn" onclick="handleRefresh()">↺ Refresh</button>
 
@@ -687,6 +711,8 @@ a.subs-tl-title:hover { color: var(--r2-blue); }
       <button class="tab-btn" id="tab-subs" onclick="switchTab('subs')">Submissions</button>
       <button class="tab-btn" id="tab-zenodo" onclick="switchTab('zenodo')">R2 Zenodo Community</button>
       <button class="tab-btn" id="tab-team" onclick="switchTab('team')">Editorial Team</button>
+      <button class="tab-btn" id="tab-authors" onclick="switchTab('authors')">Authors</button>
+      <button class="tab-btn" id="tab-reviewers" onclick="switchTab('reviewers')">Reviewers</button>
     </div>
 
     <!-- ── TAB: PUBLISHED ARTICLES ── -->
@@ -831,6 +857,64 @@ a.subs-tl-title:hover { color: var(--r2-blue); }
         <div id="team-groups"></div>
       </div>
     </div>
+
+    <!-- ── TAB: AUTHORS ── -->
+    <div class="tab-panel" id="panel-authors">
+      <div class="section-header">
+        <h2 class="section-title">Authors</h2>
+      </div>
+      <div class="zenodo-intro">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e8bc3" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div>Authors of the published Replication Research articles, sourced from <a href="https://ejournals.uni-muenster.de/replicationresearch" target="_blank">the journal ↗</a> via the OJS API (fallback: OpenAlex by DOI). Country is best-effort; gender is inferred from the first name.</div>
+      </div>
+      <div class="status-bar">
+        <span class="status-dot loading" id="a-status-dot"></span>
+        <span id="a-status-text">Loading authors…</span>
+      </div>
+      <div id="authors-content" style="display:none">
+        <div class="subs-block">
+          <div class="subs-block-title">Authors by country</div>
+          <div id="a-country-list"></div>
+        </div>
+        <div class="subs-block">
+          <div class="subs-block-title">Gender breakdown</div>
+          <div id="a-gender-list"></div>
+        </div>
+        <div class="subs-block">
+          <div class="subs-block-title">All authors <span id="a-count" class="subs-count"></span></div>
+          <div class="team-grid" id="authors-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: REVIEWERS ── -->
+    <div class="tab-panel" id="panel-reviewers">
+      <div class="section-header">
+        <h2 class="section-title">Reviewers</h2>
+      </div>
+      <div class="zenodo-intro">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e8bc3" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div>Reviewers credited on the <a href="https://zenodo.org/communities/r2" target="_blank">R2 review reports ↗</a> in the Zenodo community, excluding the journal management team. Country is best-effort; gender is inferred from the first name.</div>
+      </div>
+      <div class="status-bar">
+        <span class="status-dot loading" id="r-status-dot"></span>
+        <span id="r-status-text">Loading reviewers…</span>
+      </div>
+      <div id="reviewers-content" style="display:none">
+        <div class="subs-block">
+          <div class="subs-block-title">Reviewers by country</div>
+          <div id="r-country-list"></div>
+        </div>
+        <div class="subs-block">
+          <div class="subs-block-title">Gender breakdown</div>
+          <div id="r-gender-list"></div>
+        </div>
+        <div class="subs-block">
+          <div class="subs-block-title">All reviewers <span id="r-count" class="subs-count"></span></div>
+          <div class="team-grid" id="reviewers-list"></div>
+        </div>
+      </div>
+    </div>
   </main>
 </div>
 
@@ -851,6 +935,8 @@ a.subs-tl-title:hover { color: var(--r2-blue); }
 var PUBS_URL  = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/heads/main/publications.json';
 var SUBS_URL  = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/heads/main/submissions.json';
 var TEAM_URL  = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/heads/main/editorial_team.csv';
+var AUTHORS_URL   = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/heads/main/authors.json';
+var REVIEWERS_URL = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/heads/main/reviewers.json';
 var STATS_DIR = 'https://api.github.com/repos/LukasRoeseler/r2d2/contents/statistics';
 var STATS_RAW = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/heads/main/statistics/';
 var OJS_BASE  = 'https://ejournals.uni-muenster.de/index.php/replicationresearch/api/v1';
@@ -876,6 +962,11 @@ var SUBS_LOADED = false;
 var TEAM_LOADED = false;
 var TEAM_DATA = [];
 var currentSSort = 'newest';
+
+var AUTHORS_DATA = null;
+var AUTHORS_LOADED = false;
+var REVIEWERS_DATA = null;
+var REVIEWERS_LOADED = false;
 
 var ACTIVE_TAB = 'ojs';
 
@@ -927,7 +1018,7 @@ function fmtDate(iso){
 ============================================ */
 function switchTab(tab){
   ACTIVE_TAB = tab;
-  ['ojs','subs','zenodo','team'].forEach(function(t){
+  ['ojs','subs','zenodo','team','authors','reviewers'].forEach(function(t){
     document.getElementById('tab-'+t).classList.toggle('active', tab===t);
     document.getElementById('panel-'+t).classList.toggle('active', tab===t);
   });
@@ -937,6 +1028,8 @@ function switchTab(tab){
   document.getElementById('sidebar-subs-stats').style.display = tab==='subs' ? '' : 'none';
   document.getElementById('sidebar-zenodo-stats').style.display = tab==='zenodo' ? '' : 'none';
   document.getElementById('sidebar-team-stats').style.display = tab==='team' ? '' : 'none';
+  document.getElementById('sidebar-authors-stats').style.display = tab==='authors' ? '' : 'none';
+  document.getElementById('sidebar-reviewers-stats').style.display = tab==='reviewers' ? '' : 'none';
   document.getElementById('legend-ojs').style.display = tab==='ojs' ? '' : 'none';
   document.getElementById('legend-subs').style.display = tab==='subs' ? '' : 'none';
   document.getElementById('legend-zenodo').style.display = tab==='zenodo' ? '' : 'none';
@@ -946,12 +1039,16 @@ function switchTab(tab){
   if (tab==='zenodo' && !ZENODO_LOADED) loadZenodo();
   if (tab==='subs' && !SUBS_LOADED) loadSubmissions();
   if (tab==='team' && !TEAM_LOADED) loadTeam();
+  if (tab==='authors' && !AUTHORS_LOADED) loadAuthors();
+  if (tab==='reviewers' && !REVIEWERS_LOADED) loadReviewers();
 }
 
 function handleRefresh(){
   if (ACTIVE_TAB === 'ojs') loadAll();
   else if (ACTIVE_TAB === 'subs') loadSubmissions();
   else if (ACTIVE_TAB === 'team') loadTeam();
+  else if (ACTIVE_TAB === 'authors') loadAuthors();
+  else if (ACTIVE_TAB === 'reviewers') loadReviewers();
   else loadZenodo();
 }
 
@@ -2464,6 +2561,125 @@ function renderTeamBreakdown(blockId, elId, people, field){
   }).join('');
 }
 
+/* ============================================
+   AUTHORS & REVIEWERS TABS
+   Both read a small JSON file (authors.json / reviewers.json) with a
+   `people`-shaped array plus `totals`. Authors come from the OJS API
+   (fallback: OpenAlex by DOI); reviewers come from the Zenodo review
+   reports. Country is best-effort, gender is inferred from the name.
+============================================ */
+function renderPeopleBreakdown(elId, counts, useCountryNames){
+  var el = document.getElementById(elId);
+  if (!el) return;
+  var entries = Object.keys(counts||{}).map(function(k){ return [k, counts[k]]; })
+    .sort(function(a,b){ return b[1]-a[1] || a[0].localeCompare(b[0]); });
+  if (!entries.length){
+    el.innerHTML = '<div class="subs-country-row"><span class="subs-country-name">No data</span></div>';
+    return;
+  }
+  var max = entries[0][1] || 1;
+  el.innerHTML = entries.map(function(e){
+    var label = useCountryNames ? countryName(e[0]) : e[0];
+    var pct = (e[1]/max)*100;
+    return '<div class="subs-country-row">'
+      + '<div class="subs-country-name" style="flex:0 0 150px">'+escH(label)+'</div>'
+      + '<div class="subs-country-track"><div class="subs-country-fill" style="width:'+pct.toFixed(1)+'%"></div></div>'
+      + '<div class="subs-country-count">'+e[1]+'</div>'
+      + '</div>';
+  }).join('');
+}
+
+function renderPeopleList(people, elId){
+  var el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = people.map(function(p){
+    var flag = p.country ? '<span class="team-flag" title="'+escH(countryName(p.country))+'">'+escH(flagEmoji(p.country))+'</span>' : '';
+    var meta = [];
+    if (p.country) meta.push(countryName(p.country));
+    if (p.gender && p.gender !== 'unknown') meta.push(p.gender);
+    return '<div class="team-card">'
+      + '<div class="team-card-top">'+flag+'<span class="team-name">'+escH(p.name)+'</span></div>'
+      + (meta.length ? '<div class="team-sub">'+meta.join(' · ')+'</div>' : '')
+      + '</div>';
+  }).join('');
+}
+
+function setPeopleSidebar(totals, prefix){
+  document.getElementById(prefix+'-sum-total').textContent = fmtNum(totals.count || 0);
+  document.getElementById(prefix+'-sum-countries').textContent = fmtNum(Object.keys(totals.byCountry||{}).length);
+  document.getElementById(prefix+'-sum-female').textContent = fmtNum((totals.byGender||{}).female || 0);
+  document.getElementById(prefix+'-sum-male').textContent = fmtNum((totals.byGender||{}).male || 0);
+}
+
+async function loadAuthors(){
+  AUTHORS_LOADED = true;
+  var btn = document.getElementById('refresh-btn');
+  btn.disabled = true; btn.textContent = '… Loading';
+
+  document.getElementById('a-status-dot').className = 'status-dot loading';
+  document.getElementById('a-status-text').textContent = 'Loading authors…';
+  var content = document.getElementById('authors-content');
+  content.style.display = 'none';
+
+  var data = await fetchJSON(AUTHORS_URL + '?t=' + Date.now());
+  if (!data || !data.authors){
+    document.getElementById('a-status-dot').className = 'status-dot error';
+    document.getElementById('a-status-text').textContent =
+      'Could not load authors.json — check that it exists at the repo root and is valid JSON, then hard-refresh (Ctrl/Cmd+Shift+R).';
+    btn.disabled = false; btn.textContent = '↺ Refresh';
+    return;
+  }
+
+  AUTHORS_DATA = data;
+  var people = data.authors || [];
+  var totals = data.totals || {};
+  setPeopleSidebar(totals, 'a');
+  document.getElementById('a-count').textContent = '(' + people.length + ')';
+  renderPeopleBreakdown('a-country-list', totals.byCountry, true);
+  renderPeopleBreakdown('a-gender-list', totals.byGender, false);
+  renderPeopleList(people, 'authors-list');
+
+  content.style.display = '';
+  document.getElementById('a-status-dot').className = 'status-dot done';
+  document.getElementById('a-status-text').textContent =
+    people.length + ' authors · data generated ' + (data.generated || '—');
+  btn.disabled = false; btn.textContent = '↺ Refresh';
+}
+
+async function loadReviewers(){
+  REVIEWERS_LOADED = true;
+  var btn = document.getElementById('refresh-btn');
+  btn.disabled = true; btn.textContent = '… Loading';
+
+  document.getElementById('r-status-dot').className = 'status-dot loading';
+  document.getElementById('r-status-text').textContent = 'Loading reviewers…';
+  var content = document.getElementById('reviewers-content');
+  content.style.display = 'none';
+
+  var data = await fetchJSON(REVIEWERS_URL + '?t=' + Date.now());
+  if (!data || !data.reviewers){
+    document.getElementById('r-status-dot').className = 'status-dot error';
+    document.getElementById('r-status-text').textContent =
+      'Could not load reviewers.json — check that it exists at the repo root and is valid JSON, then hard-refresh (Ctrl/Cmd+Shift+R).';
+    btn.disabled = false; btn.textContent = '↺ Refresh';
+    return;
+  }
+
+  REVIEWERS_DATA = data;
+  var people = data.reviewers || [];
+  var totals = data.totals || {};
+  setPeopleSidebar(totals, 'r');
+  document.getElementById('r-count').textContent = '(' + people.length + ')';
+  renderPeopleBreakdown('r-country-list', totals.byCountry, true);
+  renderPeopleBreakdown('r-gender-list', totals.byGender, false);
+  renderPeopleList(people, 'reviewers-list');
+
+  content.style.display = '';
+  document.getElementById('r-status-dot').className = 'status-dot done';
+  document.getElementById('r-status-text').textContent =
+    people.length + ' reviewers · data generated ' + (data.generated || '—');
+  btn.disabled = false; btn.textContent = '↺ Refresh';
+}
 
 /* ============================================
    BLUESKY SEARCH (shared helper)

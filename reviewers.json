@@ -1,0 +1,123 @@
+{
+  "generated": "2026-12-02",
+  "source": "Zenodo review reports (r2 community)",
+  "reviewers": [
+    {
+      "name": "Adler, Susanne",
+      "orcid": "0000-0002-3211-6871",
+      "country": "DE",
+      "gender": "female"
+    },
+    {
+      "name": "Bergmann, Christina",
+      "orcid": "0000-0003-2656-9070",
+      "country": "DE",
+      "gender": "female"
+    },
+    {
+      "name": "Brennan, Michael",
+      "orcid": "",
+      "country": "",
+      "gender": "male"
+    },
+    {
+      "name": "Clark, Robbie",
+      "orcid": "0000-0002-2160-313X",
+      "country": "GB",
+      "gender": "male"
+    },
+    {
+      "name": "Le Foll, Elen",
+      "orcid": "0000-0002-5839-8010",
+      "country": "DE",
+      "gender": "female"
+    },
+    {
+      "name": "Muehlemann, Samuel",
+      "orcid": "0000-0001-7361-6787",
+      "country": "NL",
+      "gender": "male"
+    },
+    {
+      "name": "Offmann, Kay",
+      "orcid": "",
+      "country": "",
+      "gender": "male"
+    },
+    {
+      "name": "Olafsdottir, Brynja",
+      "orcid": "",
+      "country": "",
+      "gender": "female"
+    },
+    {
+      "name": "Padua, Joao Pedro",
+      "orcid": "0000-0002-1227-8179",
+      "country": "BR",
+      "gender": "male"
+    },
+    {
+      "name": "Plank, Irene Sophia",
+      "orcid": "0000-0002-9395-0894",
+      "country": "AU",
+      "gender": "female"
+    },
+    {
+      "name": "Quiroga, Riva",
+      "orcid": "0000-0002-1147-4135",
+      "country": "GB",
+      "gender": "female"
+    },
+    {
+      "name": "Riedl, Lydia",
+      "orcid": "0000-0003-4131-7891",
+      "country": "DE",
+      "gender": "female"
+    },
+    {
+      "name": "Ross, Robert",
+      "orcid": "0000-0001-8711-1675",
+      "country": "ES",
+      "gender": "male"
+    },
+    {
+      "name": "Traini, Claudia",
+      "orcid": "0000-0002-4533-3007",
+      "country": "DE",
+      "gender": "female"
+    },
+    {
+      "name": "Verdon, Emilia Lorusso",
+      "orcid": "",
+      "country": "",
+      "gender": "female"
+    },
+    {
+      "name": "Wallrich, Lukas",
+      "orcid": "0000-0003-2121-5177",
+      "country": "GB",
+      "gender": "male"
+    },
+    {
+      "name": "Wechsler, Matilda",
+      "orcid": "",
+      "country": "",
+      "gender": "female"
+    }
+  ],
+  "totals": {
+    "count": 17,
+    "byCountry": {
+      "AU": 1,
+      "BR": 1,
+      "DE": 5,
+      "ES": 1,
+      "GB": 3,
+      "NL": 1
+    },
+    "byGender": {
+      "female": 10,
+      "male": 7
+    }
+  }
+}

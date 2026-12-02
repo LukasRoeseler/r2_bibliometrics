@@ -1,0 +1,46 @@
+name: Update authors & reviewers data
+
+# Regenerates authors.json (from OpenAlex by the published DOIs) and
+# reviewers.json (from the R2 review reports in the Zenodo community) so the
+# Authors and Reviewers tabs stay current. Runs weekly and on demand. No
+# secrets needed — both sources are public APIs.
+on:
+  schedule:
+    # 05:09 UTC weekly (Monday) — off-the-hour to avoid GitHub's busy windows.
+    - cron: "9 5 * * 1"
+  workflow_dispatch: {}   # lets you trigger it manually from the Actions tab
+
+permissions:
+  contents: write          # required so the job can push the updated JSON
+
+concurrency:
+  group: people-data
+  cancel-in-progress: false
+
+jobs:
+  update-people:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh authors & reviewers data
+        run: python scripts/generate_people_data.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add authors.json reviewers.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: refresh authors & reviewers data ($(date -u +%Y-%m-%d))"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi

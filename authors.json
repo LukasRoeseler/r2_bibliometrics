@@ -1,0 +1,104 @@
+{
+  "generated": "2026-12-02",
+  "source": "OpenAlex (by DOI); OJS fallback",
+  "authors": [
+    {
+      "name": "Allen Beye Riddell",
+      "orcid": "0000-0002-4967-0879",
+      "country": "US",
+      "gender": "male"
+    },
+    {
+      "name": "Anna Dreber",
+      "orcid": "0000-0003-3989-9941",
+      "country": "SE",
+      "gender": "female"
+    },
+    {
+      "name": "Caroline M Kaicher",
+      "orcid": "0009-0007-4628-7165",
+      "country": "US",
+      "gender": "female"
+    },
+    {
+      "name": "Colin F. Camerer",
+      "orcid": "0000-0003-4049-1871",
+      "country": "US",
+      "gender": "male"
+    },
+    {
+      "name": "Dhruv Chand Aggarwal",
+      "orcid": "0000-0002-1999-6878",
+      "country": "US",
+      "gender": "male"
+    },
+    {
+      "name": "Ellen M. Markman",
+      "orcid": "0000-0002-2405-5933",
+      "country": "US",
+      "gender": "female"
+    },
+    {
+      "name": "Felix Holzmeister",
+      "orcid": "0000-0001-9606-0427",
+      "country": "AT",
+      "gender": "male"
+    },
+    {
+      "name": "Florián Cova",
+      "orcid": "0000-0001-9360-8290",
+      "country": "CH",
+      "gender": "male"
+    },
+    {
+      "name": "Haining Wang",
+      "orcid": "0000-0002-1196-0918",
+      "country": "US",
+      "gender": "male"
+    },
+    {
+      "name": "James Edward Bartlett",
+      "orcid": "0000-0002-4191-5245",
+      "country": "GB",
+      "gender": "male"
+    },
+    {
+      "name": "Keyi Zhang",
+      "orcid": "",
+      "country": "",
+      "gender": "male"
+    },
+    {
+      "name": "Laura Gwilliams",
+      "orcid": "0000-0002-9213-588X",
+      "country": "US",
+      "gender": "female"
+    },
+    {
+      "name": "Magnus Johannesson",
+      "orcid": "0000-0001-8759-6393",
+      "country": "SE",
+      "gender": "male"
+    },
+    {
+      "name": "Patrick Juola",
+      "orcid": "0000-0003-2578-6233",
+      "country": "US",
+      "gender": "male"
+    }
+  ],
+  "totals": {
+    "count": 14,
+    "byCountry": {
+      "AT": 1,
+      "CH": 1,
+      "GB": 1,
+      "SE": 2,
+      "US": 8
+    },
+    "byGender": {
+      "male": 10,
+      "female": 4
+    }
+  }
+}

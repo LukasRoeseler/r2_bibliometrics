@@ -25,7 +25,14 @@
           "label": "Published",
           "kind": "published"
         }
-      ]
+      ],
+      "firstAuthor": "Röseler",
+      "handlingEditor": "—",
+      "field": "Multidisciplinary",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "published",
+      "publishedDoi": "10.17879/replicationresearch-2025-9022"
     },
     {
       "id": 9133,
@@ -46,7 +53,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Ibarra",
+      "handlingEditor": "Steven Verheyen",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.1101/2025.11.02.686051",
+      "reviewersAccepted": "2",
+      "finishedReviews": "2",
+      "stage": "1st decision: revise and resubmit"
     },
     {
       "id": 9337,
@@ -88,7 +102,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Traini",
+      "handlingEditor": "Lukas Wallrich",
+      "field": "Sociology",
+      "preprint": "https://doi.org/10.31235/osf.io/2nwft",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Pre-Review revision; waiting for Traini to reply"
     },
     {
       "id": 9414,
@@ -114,7 +135,15 @@
           "label": "Published",
           "kind": "published"
         }
-      ]
+      ],
+      "firstAuthor": "Wang",
+      "handlingEditor": "Elen Le Foll",
+      "field": "Linguistics",
+      "preprint": "https://arxiv.org/abs/2208.07395v2",
+      "reviewersAccepted": "2",
+      "finishedReviews": "4",
+      "stage": "published",
+      "publishedDoi": "10.17879/replicationresearch-2026-9414"
     },
     {
       "id": 9451,
@@ -161,7 +190,14 @@
           "label": "Published",
           "kind": "published"
         }
-      ]
+      ],
+      "firstAuthor": "Holzmeister",
+      "handlingEditor": "Lukas Röseler",
+      "field": "Multidisciplinary",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "published",
+      "publishedDoi": "10.17879/replicationresearch-2026-9577"
     },
     {
       "id": 9580,
@@ -182,7 +218,15 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Schimke",
+      "handlingEditor": "Susanne Adler",
+      "field": "Pedagogy",
+      "preprint": "https://doi.org/10.31235/osf.io/zk2ar_v2",
+      "reviewersAccepted": "2",
+      "finishedReviews": "2",
+      "stage": "published",
+      "publishedDoi": "10.17879/replicationresearch-2026-9580"
     },
     {
       "id": 9607,
@@ -203,7 +247,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Lakens",
+      "handlingEditor": "Ingmar Visser",
+      "field": "Multidisciplinary",
+      "preprint": "https://doi.org/10.31234/osf.io/7ydgu_v1",
+      "reviewersAccepted": "2",
+      "finishedReviews": "2",
+      "stage": "1st round of revisions; ask about the status"
     },
     {
       "id": 9615,
@@ -224,7 +275,15 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Kaicher",
+      "handlingEditor": "Lydia Riedl",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.31234/osf.io/5e8mz_v1",
+      "reviewersAccepted": "2",
+      "finishedReviews": "2",
+      "stage": "published",
+      "publishedDoi": "10.17879/replicationresearch-2026-9615"
     },
     {
       "id": 9658,
@@ -245,7 +304,12 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Casan",
+      "handlingEditor": "—",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Desk reject"
     },
     {
       "id": 9692,
@@ -266,7 +330,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Indridason",
+      "handlingEditor": "Lukas Wallrich, SRC: Flavio Azevedo",
+      "field": "Sociology",
+      "preprint": "https://doi.org/10.31235/osf.io/zh56a_v1",
+      "reviewersAccepted": "2",
+      "finishedReviews": "2",
+      "stage": "Sent out for second round on 19 November (AJ accepted already); DO NOT FORGET AI STATEMENT FOR REVIEWERS!"
     },
     {
       "id": 10085,
@@ -292,7 +363,15 @@
           "label": "Published",
           "kind": "published"
         }
-      ]
+      ],
+      "firstAuthor": "Aggarwal",
+      "handlingEditor": "Lukas Röseler",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.31234/osf.io/am6rg_v1",
+      "reviewersAccepted": "2",
+      "finishedReviews": "4",
+      "stage": "published",
+      "publishedDoi": "10.17879/replicationresearch-2026-10085"
     },
     {
       "id": 10296,
@@ -313,7 +392,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Prenoveau",
+      "handlingEditor": "Steven Verheyen",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.31234/osf.io/2wpqe_v1",
+      "reviewersAccepted": "1",
+      "finishedReviews": "0",
+      "stage": "2 Reviewers secured (1 until 25 Nov, the other needs a bit more time)"
     },
     {
       "id": 10291,
@@ -334,7 +420,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Van Caenegem",
+      "handlingEditor": "Irene Plank",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.64898/2026.09.02.748865",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Rejected before review"
     },
     {
       "id": 10400,
@@ -355,7 +448,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Zi",
+      "handlingEditor": "—",
+      "field": "Computer Science",
+      "preprint": "https://doi.org/10.5281/zenodo.23187196",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Desk reject"
     },
     {
       "id": 10406,
@@ -376,7 +476,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Leistner",
+      "handlingEditor": "Lukas Röseler",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.23668/psycharchives.22555",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Second pre-review revision"
     },
     {
       "id": 10412,
@@ -397,7 +504,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Nguyen",
+      "handlingEditor": "—",
+      "field": "Political Science",
+      "preprint": "https://doi.org/10.5281/zenodo.23307769",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Desk reject"
     },
     {
       "id": 10411,
@@ -418,7 +532,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Nguyen",
+      "handlingEditor": "—",
+      "field": "Political Science",
+      "preprint": "https://doi.org/10.5281/zenodo.23307769",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Desk reject"
     },
     {
       "id": 10414,
@@ -439,7 +560,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "van der Wel",
+      "handlingEditor": "Janik Goltermann",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.31234/osf.io/wkcgf_v5",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Janik is inviting reviewers, check back on 4.12.!"
     },
     {
       "id": 10441,
@@ -460,7 +588,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "de Leeuw",
+      "handlingEditor": "Steven Verheyen",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.31234/osf.io/erp9w_v1",
+      "reviewersAccepted": "1",
+      "finishedReviews": "0",
+      "stage": "2 Reviewers accepted"
     },
     {
       "id": 10454,
@@ -481,7 +616,13 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Volmer",
+      "handlingEditor": "not yet assigned",
+      "field": "Psychology",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Pre-Review revision"
     },
     {
       "id": 11705,
@@ -502,7 +643,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Brohmer",
+      "handlingEditor": "Sebastian Kurten",
+      "field": "Psychology",
+      "preprint": "https://doi.org/10.5281/zenodo.24291181",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Inviting Reviewers, check back on 4.12.!"
     },
     {
       "id": 11711,
@@ -523,7 +671,14 @@
           "label": "Submitted",
           "kind": "submitted"
         }
-      ]
+      ],
+      "firstAuthor": "Phua",
+      "handlingEditor": "—",
+      "field": "Business Studies",
+      "preprint": "https://doi.org/10.5281/zenodo.24251490",
+      "reviewersAccepted": "0",
+      "finishedReviews": "0",
+      "stage": "Desk reject"
     }
   ],
   "byMonth": {

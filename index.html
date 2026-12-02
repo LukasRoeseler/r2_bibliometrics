@@ -421,6 +421,7 @@ a.author-link:hover .orcid-icon { transform: scale(1.15); }
 a.subs-tl-title:hover { color: var(--r2-blue); }
 .subs-tl-nodate { color: var(--text-muted); font-style: italic; }
 .subs-tl-outcome { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+.subs-tl-meta { font-size: 11px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
 .subs-tl-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .subs-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--bg-chip); color: var(--text-secondary); border: 1px solid var(--border); white-space: nowrap; }
 .subs-badge-decision { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
@@ -2399,10 +2400,27 @@ function renderSubsTimeline(){
         dateLine = '<div class="subs-tl-outcome">Declined '+escH(fmtDate(decEv.date))+'</div>';
     }
 
+    // Extra info from the editors' sheet (first author, handling editor,
+    // field, review progress) — shown as a compact meta line.
+    var metaBits = [];
+    if (s.firstAuthor) metaBits.push(escH(s.firstAuthor));
+    if (s.handlingEditor && s.handlingEditor !== '—') metaBits.push('✉ ' + escH(s.handlingEditor));
+    if (s.field) metaBits.push(escH(s.field));
+    if ((s.reviewersAccepted && s.reviewersAccepted !== '0') ||
+        (s.finishedReviews && s.finishedReviews !== '0')) {
+      var rAcc = (s.reviewersAccepted && s.reviewersAccepted !== '0') ? s.reviewersAccepted : '0';
+      var rFin = (s.finishedReviews && s.finishedReviews !== '0') ? s.finishedReviews : '0';
+      metaBits.push(rAcc + ' reviewers · ' + rFin + ' reviews');
+    }
+    var metaLine = metaBits.length
+      ? '<div class="subs-tl-meta">' + metaBits.join(' · ') + '</div>'
+      : '';
+
     return '<div class="subs-tl-item" style="animation-delay:'+(Math.min(i,30)*0.02)+'s">'
       + '<div class="subs-tl-date">'+dateTxt+'</div>'
       + '<div><div>'+titleHtml+'</div>'
       + '<div class="subs-tl-badges">'+badges+'</div>'
+      + metaLine
       + dateLine
       + '</div>'
       + '</div>';

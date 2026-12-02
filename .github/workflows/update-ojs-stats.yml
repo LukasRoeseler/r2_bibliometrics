@@ -34,6 +34,9 @@ jobs:
           OJS_API_KEY: ${{ secrets.OJS_API_KEY }}
         run: python fetch_ojs_stats.py
 
+      - name: Enrich submissions with the editors' sheet
+        run: python scripts/enrich_submissions.py
+
       - name: Commit and push if changed
         run: |
           git config user.name  "github-actions[bot]"

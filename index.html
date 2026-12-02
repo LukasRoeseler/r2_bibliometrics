@@ -2317,6 +2317,7 @@ function renderSubsTimeline(){
 ============================================ */
 // Which role groups belong to the "core" editorial team vs the advisory board.
 var ADVISORY_GROUP = 'Advisory Board';
+var FORMER_GROUP   = 'Former Members';
 
 async function loadTeam(){
   var dot = document.getElementById('t-status-dot');
@@ -2406,9 +2407,10 @@ function renderTeamSidebar(rows){
     return Object.values(seen);
   }
   var isAdvisory = function(r){ return r.role_group === ADVISORY_GROUP; };
-  var isCore     = function(r){ return r.role_group !== ADVISORY_GROUP; };
+  var isCurrent  = function(r){ return r.role_group !== FORMER_GROUP; };
+  var isCore     = function(r){ return isCurrent(r) && r.role_group !== ADVISORY_GROUP; };
 
-  var allPeople = uniquePeople(function(){ return true; });
+  var allPeople = uniquePeople(isCurrent);
   var corePeople = uniquePeople(isCore);
   var advPeople  = uniquePeople(isAdvisory);
 

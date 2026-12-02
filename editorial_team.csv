@@ -1,10 +1,9 @@
 name,role_group,role_detail,affiliation,country,gender,career_status
 Lukas Röseler,Journal Management,"Journal Manager, Editor-in-Chief",University of Münster,DE,male,tenured
 Miriam Müller,Journal Management,Editorial Assistant,University of Münster,DE,female,student
-Prince Oppong Boakye,Journal Management,Research Intern,University of Münster,DE,male,student
-Neele Kolber,Journal Management,Research Intern,University of Münster,DE,female,student
+Kira Schweickhardt,Journal Management,Research Intern,University of Münster,DE,female,student
 Victoria Moser,Journal Management,Editorial Assistant,University of Münster,DE,female,student
-Flavio Azevedo,Senior Editors,Founding Editor; Political Science,University of Utrecht,NL,male,tenured
+Flavio Azevedo,Senior Editors,"Founding Editor; Political Science",University of Utrecht,NL,male,tenured
 Lukas Wallrich,Senior Editors,"Founding Editor; Management Sciences, Psychology, Educational Sciences, Methods",Birkbeck University of London,GB,male,tenured
 Edzer Pebesma,Associate Editors,Geosciences,University of Münster,DE,male,tenured
 Elen Le Foll,Associate Editors,Linguistics,University of Cologne,DE,female,ECR
@@ -20,12 +19,14 @@ Susanne Adler,Associate Editors,Marketing,Ludwig-Maximilians-Universität Münch
 Tamarinde Haven,Associate Editors,"Qualitative research, Mixed-Methods Research, Psychological and Social Science",Tilburg University,NL,female,tenured
 Thomas Rhys Evans,Associate Editors,"Psychology, Methods, Metascience",University of Greenwich,GB,male,tenured
 Ulrike Gut,Associate Editors,Linguistics,University of Münster,DE,female,tenured
+Irene Sophia Plank,Associate Editors,"Social, Cognitive and Affective Neuroscience",Flinders University & LMU Klinikum,AU,female,ECR
 Moin Syed,Ombudsperson,Ombudsperson,University of Minnesota,US,male,tenured
 Thomas Rhys Evans,Social Responsibility Champions,Social Responsibility Champion,University of Greenwich,GB,male,tenured
 Flavio Azevedo,Social Responsibility Champions,Social Responsibility Champion,University of Utrecht,NL,male,tenured
 Helena Hartmann,Science Communication Champion,Science Communication Champion,University Hospital Essen,DE,female,ECR
 Alex Holcombe,Advisory Board,Advisory Board,University of Sydney,AU,male,tenured
 Brian Nosek,Advisory Board,Advisory Board,Center for Open Science & University of Virginia,US,male,tenured
+Chris Moreh,Advisory Board,Advisory Board,Newcastle University,GB,male,tenured
 Christof Schöch,Advisory Board,Advisory Board,Trier University,DE,male,tenured
 Crystal N. Steltenpohl,Advisory Board,Advisory Board,Center for Open Science,US,female,tenured
 Guido Scherp,Advisory Board,Advisory Board,ZBW – Leibniz Information Centre for Economics,DE,male,tenured
@@ -42,3 +43,5 @@ Priya Silverstein,Advisory Board,Advisory Board,University of Coimbra,PT,female,
 Rima-Maria Rahal,Advisory Board,Advisory Board,Vienna University of Economics and Business,AT,,
 Susann Auer,Advisory Board,Advisory Board,Technische Universität Dresden,DE,,
 Tobias Dienlin,Advisory Board,Advisory Board,University of Zurich,CH,,
+Prince Oppong Boakye,Former Members,Research Assistant,University of Münster,DE,male,student
+Neele Kolber,Former Members,Research Intern,University of Münster,DE,female,student

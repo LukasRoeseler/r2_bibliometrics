@@ -3,12 +3,6 @@
   "source": "Zenodo review reports (r2 community)",
   "reviewers": [
     {
-      "name": "Adler, Susanne",
-      "orcid": "0000-0002-3211-6871",
-      "country": "DE",
-      "gender": "female"
-    },
-    {
       "name": "Bergmann, Christina",
       "orcid": "0000-0003-2656-9070",
       "country": "DE",
@@ -25,12 +19,6 @@
       "orcid": "0000-0002-2160-313X",
       "country": "GB",
       "gender": "male"
-    },
-    {
-      "name": "Le Foll, Elen",
-      "orcid": "0000-0002-5839-8010",
-      "country": "DE",
-      "gender": "female"
     },
     {
       "name": "Muehlemann, Samuel",
@@ -57,21 +45,9 @@
       "gender": "male"
     },
     {
-      "name": "Plank, Irene Sophia",
-      "orcid": "0000-0002-9395-0894",
-      "country": "AU",
-      "gender": "female"
-    },
-    {
       "name": "Quiroga, Riva",
       "orcid": "0000-0002-1147-4135",
       "country": "GB",
-      "gender": "female"
-    },
-    {
-      "name": "Riedl, Lydia",
-      "orcid": "0000-0003-4131-7891",
-      "country": "DE",
       "gender": "female"
     },
     {
@@ -93,12 +69,6 @@
       "gender": "female"
     },
     {
-      "name": "Wallrich, Lukas",
-      "orcid": "0000-0003-2121-5177",
-      "country": "GB",
-      "gender": "male"
-    },
-    {
       "name": "Wechsler, Matilda",
       "orcid": "",
       "country": "",
@@ -106,18 +76,17 @@
     }
   ],
   "totals": {
-    "count": 17,
+    "count": 12,
     "byCountry": {
-      "AU": 1,
       "BR": 1,
-      "DE": 5,
+      "DE": 2,
       "ES": 1,
-      "GB": 3,
+      "GB": 2,
       "NL": 1
     },
     "byGender": {
-      "female": 10,
-      "male": 7
+      "female": 6,
+      "male": 6
     }
   }
 }

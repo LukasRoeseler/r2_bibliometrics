@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-02",
-  "source": "OpenAlex (by DOI); OJS fallback",
+  "source": "OpenAlex (by published DOI)",
   "authors": [
     {
       "name": "Allen Beye Riddell",
@@ -66,7 +66,7 @@
       "name": "Keyi Zhang",
       "orcid": "",
       "country": "",
-      "gender": "male"
+      "gender": "unknown"
     },
     {
       "name": "Laura Gwilliams",
@@ -97,7 +97,7 @@
       "US": 8
     },
     "byGender": {
-      "male": 10,
+      "male": 9,
       "female": 4
     }
   }

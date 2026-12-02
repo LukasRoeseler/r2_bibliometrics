@@ -164,38 +164,26 @@ def collect_authors():
 # --------------------------------------------------------------------------
 # Collect reviewers from the Zenodo review reports.
 # --------------------------------------------------------------------------
-def normalize_name(name):
-    """Canonicalise a person name to 'surname, given' (lowercased, umlauts
-    flattened) so names from different sources (CSV 'First Last' vs Zenodo
-    'Last, First') compare equal."""
-    if not name:
-        return ""
-    name = re.sub(r"\s+", " ", name).strip().lower()
-    for a, b in (("ü", "u"), ("ö", "o"), ("ä", "a"), ("ß", "ss")):
-        name = name.replace(a, b)
-    if "," in name:
-        last, first = name.split(",", 1)
-        return "%s, %s" % (last.strip(), first.strip())
-    parts = name.split()
-    if len(parts) >= 2:
-        return "%s, %s" % (parts[-1], " ".join(parts[:-1]))
-    return name
+def name_tokens(name):
+    """A name as a set of lowercase word tokens, so 'First Last' and
+    'Last, First' (and compound surnames like 'Le Foll') compare equal."""
+    return frozenset(re.sub(r"[^a-z ]", "", (name or "").lower()).split())
 
 
 def collect_reviewers():
-    # Exclude the journal management team (who compile the reports and are
-    # listed on every one of them). Loaded from editorial_team.csv.
-    manage_names = set()
+    # Exclude the editorial team (journal management, senior/associate
+    # editors, advisory board). They are on the journal's GitHub editorial
+    # page and are not part of the reviewer pool. Loaded from
+    # editorial_team.csv (every row).
+    editor_tokens = set()
     team_path = os.path.join(REPO, "editorial_team.csv")
     if os.path.exists(team_path):
         import csv
         with open(team_path, encoding="utf-8") as fh:
             for row in csv.DictReader(fh):
-                grp = (row.get("role_group") or "").strip().lower()
-                if grp == "journal management":
-                    nm = normalize_name(row.get("name") or "")
-                    if nm:
-                        manage_names.add(nm)
+                nm = row.get("name") or ""
+                if nm:
+                    editor_tokens.add(name_tokens(nm))
 
     reviewers = {}
     page = 1
@@ -211,8 +199,8 @@ def collect_reviewers():
             for c in (meta.get("creators") or []):
                 name = (c.get("name") or "").strip()
                 orcid = (c.get("orcid") or "").strip()
-                # Skip journal management compilers.
-                if normalize_name(name) in manage_names:
+                # Skip editorial team members (not part of the reviewer pool).
+                if name_tokens(name) in editor_tokens:
                     continue
                 if not name:
                     continue
@@ -281,7 +269,7 @@ def main():
 
     write_json(os.path.join(REPO, "authors.json"), {
         "generated": datetime.date.today().isoformat(),
-        "source": "OpenAlex (by DOI); OJS fallback",
+        "source": "OpenAlex (by published DOI)",
         "authors": author_list,
         "totals": totals(author_list),
     })

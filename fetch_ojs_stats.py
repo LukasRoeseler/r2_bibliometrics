@@ -26,6 +26,7 @@ import urllib.error
 
 OJS_BASE = "https://ejournals.uni-muenster.de/index.php/replicationresearch/api/v1"
 OUT_DIR = "statistics"
+STATUS_PATH = "ojs-status.json"
 
 # OJS editorial decision codes (pkp-lib SUBMISSION_EDITOR_DECISION_*).
 # Maps the common numeric codes to human-readable labels. Unknown codes
@@ -195,6 +196,41 @@ def api_get(path, params=None, retries=3, _allow_fallback=True):
     return None
 
 
+def newest_csv_date():
+    """Return the date (YYYY-MM-DD) of the newest statistics-*.csv file, or
+    '' if none exists. Used to tell the dashboard the last time OJS stats were
+    successfully refreshed."""
+    import glob
+    import re
+    best = ""
+    if os.path.isdir(OUT_DIR):
+        for p in glob.glob(os.path.join(OUT_DIR, "statistics-*.csv")):
+            m = re.search(r"statistics-(\d{8})\.csv$", os.path.basename(p))
+            if m:
+                d = "%s-%s-%s" % (m.group(1)[:4], m.group(1)[4:6],
+                                  m.group(1)[6:8])
+                if d > best:
+                    best = d
+    return best
+
+
+def write_status(status, last_successful=""):
+    """Write ojs-status.json so the dashboard can tell whether OJS data is
+    current ('ok') or stale ('stale' — the API was unreachable on the last
+    run). Committed by the workflow and read by index.html."""
+    import json
+    payload = {
+        "status": status,
+        "checkedAt": datetime.date.today().isoformat(),
+        "lastSuccessful": last_successful,
+    }
+    with open(STATUS_PATH, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+    print("Wrote %s (status=%s, lastSuccessful=%s)."
+          % (STATUS_PATH, status, last_successful or "-"))
+
+
 def preflight_check():
     """Hit a manager-only endpoint once to verify the token has access.
 
@@ -241,7 +277,18 @@ def preflight_check():
             "disabled for this journal.\n",
             file=sys.stderr,
         )
-        sys.exit(1)
+        # OJS is unreachable or refused, so we cannot refresh the data.
+        # Record it as "stale" and exit 0 so the daily workflow stays green
+        # (and can still run the sheet enrichment) instead of failing.
+        write_status("stale", newest_csv_date())
+        print(
+            "OJS data is stale: the OJS API could not be reached, so the "
+            "statistics, publications and submissions have NOT been refreshed. "
+            "The dashboard keeps showing the last successfully-fetched data "
+            "and flags it as stale.",
+            file=sys.stderr,
+        )
+        sys.exit(0)
     print("Preflight OK — token has stats access.\n")
 
 
@@ -928,6 +975,10 @@ def main():
         w.writerows(rows)
 
     print("Wrote %d rows to %s" % (len(rows), out_path))
+
+    # Record that OJS was reachable and the data is current, so the dashboard
+    # does not flag it as stale.
+    write_status("ok", newest_csv_date())
 
 
 if __name__ == "__main__":

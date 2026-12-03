@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add statistics/statistics-*.csv publications.json submissions.json submission_countries.csv
+          git add statistics/statistics-*.csv publications.json submissions.json submission_countries.csv ojs-status.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

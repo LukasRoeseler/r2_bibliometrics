@@ -941,6 +941,7 @@ var REVIEWERS_URL = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/h
 var STATS_DIR = 'https://api.github.com/repos/LukasRoeseler/r2d2/contents/statistics';
 var STATS_RAW = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/heads/main/statistics/';
 var OJS_BASE  = 'https://ejournals.uni-muenster.de/index.php/replicationresearch/api/v1';
+var OJS_STATUS_URL = 'https://raw.githubusercontent.com/LukasRoeseler/r2d2/refs/heads/main/ojs-status.json';
 var ZENODO_COMMUNITY = 'r2';
 var ZENODO_API = 'https://zenodo.org/api';
 
@@ -950,6 +951,7 @@ var ZENODO_API = 'https://zenodo.org/api';
 var ALL_PUBS = [];
 var OJS_DATA = {};
 var OJS_FILE_DATE = null;
+var OJS_STATUS = null;
 var SECTIONS = {};
 var CATEGORIES = {};
 var currentSort = 'newest';
@@ -1785,6 +1787,10 @@ function updateZenodoSummary(){
    ID-keyed format and the LEGACY format (auto-detected in parseOJS).
 ============================================ */
 async function loadOJSStats(){
+  // Last-run status marker: 'ok' if OJS was reachable, 'stale' if the API
+  // could not be reached on the last refresh. Absent -> fall back to the
+  // date-based check in the render step.
+  var statusP = fetchJSON(OJS_STATUS_URL).then(function(s){ if (s) OJS_STATUS = s; });
   var listing = await fetchJSON(STATS_DIR);
   if (!listing || !Array.isArray(listing)) return;
   var csvFiles = listing.filter(function(f){ return /^statistics-\d{8}\.csv$/i.test(f.name); });
@@ -1794,6 +1800,7 @@ async function loadOJSStats(){
   var dm = newest.name.match(/statistics-(\d{4})(\d{2})(\d{2})\.csv/);
   if (dm) OJS_FILE_DATE = dm[1]+'-'+dm[2]+'-'+dm[3];
   var csv = await fetchText(newest.download_url || (STATS_RAW + newest.name));
+  await statusP;
   if (!csv) return;
   OJS_DATA = parseOJS(csv);
 }
@@ -2850,7 +2857,7 @@ async function loadAll(){
   document.getElementById('status-text').textContent = 'Loading publication list…';
   document.getElementById('pub-list').innerHTML = '';
   document.getElementById('ojs-note').textContent = 'OJS stats: loading…';
-  ALL_PUBS = []; OJS_DATA = {}; OJS_FILE_DATE = null;
+  ALL_PUBS = []; OJS_DATA = {}; OJS_FILE_DATE = null; OJS_STATUS = null;
   SECTIONS = {}; CATEGORIES = {};
 
   showLoader(true, 'loader-wrap');
@@ -2969,9 +2976,13 @@ async function loadAll(){
   var ojsEl = document.getElementById('ojs-note');
   if (OJS_FILE_DATE) {
     var ojsAgeDays = Math.floor((Date.now() - new Date(OJS_FILE_DATE+'T00:00:00').getTime()) / 86400000);
-    var stale = ojsAgeDays > 3;
-    ojsEl.innerHTML = 'OJS stats as of <strong>'+OJS_FILE_DATE+'</strong>' + (stale
-      ? ' · <span class="ojs-stale">may be out of date — auto-update not running</span>'
+    var staleByDate = ojsAgeDays > 3;
+    var staleByStatus = OJS_STATUS && OJS_STATUS.status === 'stale';
+    var reason = staleByStatus
+      ? 'could not be refreshed — OJS not reachable'
+      : 'auto-update not running';
+    ojsEl.innerHTML = 'OJS stats as of <strong>'+OJS_FILE_DATE+'</strong>' + ((staleByDate || staleByStatus)
+      ? ' · <span class="ojs-stale">data is stale — '+reason+'</span>'
       : ' · updated automatically');
     var f = document.getElementById('footer-update-date');
     if (f) f.textContent = OJS_FILE_DATE;
